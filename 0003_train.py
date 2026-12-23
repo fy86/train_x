@@ -359,10 +359,11 @@ def main():
 
     print(f"[Importance] Top-20 特征 (total_gain, total={total_gain_sum:.2f}):")
     cum_pct = 0.0
-    for feat, score in top20:
+    for rank, (feat, score) in enumerate(top20, start=1):
         pct = (score / total_gain_sum * 100.0) if total_gain_sum > 0 else 0.0
         cum_pct += pct
-        print(f"    {feat:>6s}: {score:10.2f} ({pct:6.2f}% | 累计 {cum_pct:6.2f}%)")
+        print(f"    {rank:2d}. {feat:>6s}: {score:10.2f} ({pct:6.2f}% | 累计 {cum_pct:6.2f}%)")
+
 
     # 7) 保存产物与元数据
     args.artifact_dir.mkdir(parents=True, exist_ok=True)
